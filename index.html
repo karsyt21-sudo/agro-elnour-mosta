@@ -1033,9 +1033,11 @@
       display: flex; align-items: center; justify-content: center;
       transition: var(--transition);
     }
-    .social-link:hover { background: var(--green-dark); }
+    .social-link:hover, .social-link:focus-visible { background: rgba(255,255,255,.12); }
     .social-link svg { width: 16px; height: 16px; stroke: rgba(255,255,255,.6); fill: none; stroke-width: 2; transition: var(--transition); }
-    .social-link:hover svg { stroke: white; }
+    .social-link[aria-label="Facebook"]:is(:hover, :focus-visible) svg { stroke: #1877f2; }
+    .social-link[aria-label="Instagram"]:is(:hover, :focus-visible) svg { stroke: url(#instagram-gradient); }
+    .social-link[aria-label="LinkedIn"]:is(:hover, :focus-visible) svg { stroke: #0a66c2; }
     .footer-col h4 {
       font-size: .9rem;
       color: var(--white);
@@ -1440,20 +1442,6 @@
   </div>
 </section>
 
-<!-- ===== GALLERY ===== -->
-<section id="gallery">
-  <div class="container">
-    <div class="text-center">
-      <div class="badge" data-lang data-fr="Nos Produits" data-ar="منتجاتنا">Nos Produits</div>
-      <h2 class="section-title"><span data-lang data-fr="Découvrez nos produits" data-ar="اكتشفوا منتجاتنا">Découvrez nos produits</span></h2>
-      <p class="section-subtitle" data-lang data-fr="Découvrez notre sélection de produits agricoles dans cette présentation interactive." data-ar="اكتشفوا مجموعتنا من المنتجات الزراعية في هذا العرض التفاعلي.">Découvrez notre sélection de produits agricoles dans cette présentation interactive.</p>
-    </div>
-    <div class="text-center">
-      <a href="produits.html" class="btn btn-primary" data-lang data-fr="Découvrir nos produits" data-ar="اكتشفوا منتجاتنا">Découvrir nos produits</a>
-    </div>
-  </div>
-</section>
-
 <!-- ===== PARTNERS ===== -->
 <section id="partners">
   <div class="container">
@@ -1719,7 +1707,7 @@
             <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
           </a>
           <a href="#" class="social-link" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="35%" stop-color="#fa7e1e"/><stop offset="65%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
           <a href="#" class="social-link" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
