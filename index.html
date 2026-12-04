@@ -667,8 +667,6 @@
 
     /* ===================== GALLERY ===================== */
     #gallery { padding: 100px 0; background: #fff; }
-    .products-presentation { display: block; width: 100%; height: 660px; border: 0; }
-    @media (max-width: 700px) { .products-presentation { height: min(760px, 78vh); } }
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -1173,7 +1171,7 @@
         <li><a href="#hero" data-lang data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
         <li><a href="#about" data-lang data-fr="A Propos" data-ar="من نحن">A Propos</a></li>
         <li><a href="#services" data-lang data-fr="Services" data-ar="خدماتنا">Services</a></li>
-        <li><a href="#gallery" data-lang data-fr="Produits" data-ar="منتجاتنا">Produits</a></li>
+        <li><a href="produits.html" data-lang data-fr="Produits" data-ar="منتجاتنا">Produits</a></li>
         <li><a href="catalogue.html" data-lang data-fr="Catalogue" data-ar="الكتالوج">Catalogue</a></li>
         <li><a href="#contact" data-lang data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
       </ul>
@@ -1220,7 +1218,7 @@
     <li><a href="#hero" onclick="toggleMenu()" data-lang data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
     <li><a href="#about" onclick="toggleMenu()" data-lang data-fr="A Propos" data-ar="من نحن">A Propos</a></li>
     <li><a href="#services" onclick="toggleMenu()" data-lang data-fr="Services" data-ar="خدماتنا">Services</a></li>
-    <li><a href="#gallery" onclick="toggleMenu()" data-lang data-fr="Produits" data-ar="منتجاتنا">Produits</a></li>
+    <li><a href="produits.html" onclick="toggleMenu()" data-lang data-fr="Produits" data-ar="منتجاتنا">Produits</a></li>
     <li><a href="catalogue.html" data-lang data-fr="Catalogue" data-ar="الكتالوج">Catalogue</a></li>
     <li><a href="#contact" onclick="toggleMenu()" data-lang data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
   </ul>
@@ -1448,9 +1446,11 @@
     <div class="text-center">
       <div class="badge" data-lang data-fr="Nos Produits" data-ar="منتجاتنا">Nos Produits</div>
       <h2 class="section-title"><span data-lang data-fr="Découvrez nos produits" data-ar="اكتشفوا منتجاتنا">Découvrez nos produits</span></h2>
-      <p class="section-subtitle" data-lang data-fr="Découvrez notre sélection de produits agricoles dans cette présentation interactive en arabe." data-ar="اكتشفوا مجموعتنا من المنتجات الزراعية في هذا العرض التفاعلي.">Découvrez notre sélection de produits agricoles dans cette présentation interactive en arabe.</p>
+      <p class="section-subtitle" data-lang data-fr="Découvrez notre sélection de produits agricoles dans cette présentation interactive." data-ar="اكتشفوا مجموعتنا من المنتجات الزراعية في هذا العرض التفاعلي.">Découvrez notre sélection de produits agricoles dans cette présentation interactive.</p>
     </div>
-    <iframe class="products-presentation" src="produits-presentation.html" title="Présentation interactive de nos produits agricoles en arabe" loading="lazy"></iframe>
+    <div class="text-center">
+      <a href="produits.html" class="btn btn-primary" data-lang data-fr="Découvrir nos produits" data-ar="اكتشفوا منتجاتنا">Découvrir nos produits</a>
+    </div>
   </div>
 </section>
 
@@ -1732,7 +1732,7 @@
           <li><a href="#hero" data-lang data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
           <li><a href="#about" data-lang data-fr="A Propos" data-ar="من نحن">A Propos</a></li>
           <li><a href="#services" data-lang data-fr="Services" data-ar="خدماتنا">Services</a></li>
-          <li><a href="#gallery" data-lang data-fr="Produits" data-ar="منتجاتنا">Produits</a></li>
+          <li><a href="produits.html" data-lang data-fr="Produits" data-ar="منتجاتنا">Produits</a></li>
           <li><a href="#faq" data-lang data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a></li>
           <li><a href="#contact" data-lang data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
         </ul>
@@ -1798,17 +1798,9 @@
   /* --- Language switch (FR / AR) --- */
   let currentLang = 'fr';
   try { if (localStorage.getItem('agro-lang') === 'ar') { currentLang = 'ar'; } } catch(e) {}
-  const productsPresentation = document.querySelector('.products-presentation');
-  function syncProductsLanguage() {
-    if (!productsPresentation) return;
-    productsPresentation.title = currentLang === 'ar' ? 'عرض تفاعلي لمنتجاتنا الزراعية' : 'Présentation interactive de nos produits agricoles';
-    productsPresentation.contentWindow.postMessage({ type: 'agro-language', lang: currentLang }, location.origin === 'null' ? '*' : location.origin);
-  }
-  if (productsPresentation) productsPresentation.addEventListener('load', syncProductsLanguage);
 
   function setLang(lang) {
     currentLang = lang;
-    syncProductsLanguage();
 
     document.querySelectorAll('[data-lang]').forEach(el => {
       const fr = el.getAttribute('data-fr');
@@ -1900,6 +1892,7 @@
 
   function goToSection(id) {
     toggleSearch();
+    if (id === 'gallery') { window.location.href = 'produits.html'; return; }
     document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
   }
 

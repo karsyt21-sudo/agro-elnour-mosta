@@ -1,4 +1,6 @@
 const productFrench = {
+  'الجرعة': 'Dosage',
+  'الاستخدام': 'Utilisation',
   'أنفرت Anfert': 'Anfert',
   'الأنفال – محفّزات حيوية (1/2)': 'Al Anfal – Biostimulants (1/2)',
   'الأنفال – محفّزات حيوية (2/2)': 'Al Anfal – Biostimulants (2/2)',
